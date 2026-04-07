@@ -1,11 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Hide Loader
+    // ===== Loader =====
     const loader = document.getElementById('loader');
     setTimeout(() => {
         loader.classList.add('hidden');
-    }, 1000);
+    }, 800);
 
-    // Populate Hero Section
+    // ===== Cursor Glow Effect =====
+    const cursorGlow = document.getElementById('cursor-glow');
+    if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+    }
+
+    // ===== Mobile Menu Toggle =====
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+    }
+
+    // ===== Navbar Scroll Effect =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // ===== Populate Hero =====
     const heroName = document.getElementById('hero-name');
     const heroRole = document.getElementById('hero-role');
     const heroIntro = document.getElementById('hero-intro');
@@ -19,86 +56,97 @@ document.addEventListener('DOMContentLoaded', () => {
     resumeBtn.href = APP_DATA.resumeLink;
     footerName.textContent = APP_DATA.name;
 
-    // Code Editor Typing Effect
+    // ===== Code Editor Typing Effect =====
     const codeText = `const developer = {
-    name: "${APP_DATA.name}",
-    role: "${APP_DATA.role}",
-    skills: [
-        "JavaScript", 
-        "React", 
-        "Node.js"
-    ],
-    hardWorker: true
+  name: "${APP_DATA.name}",
+  role: "${APP_DATA.role}",
+  focus: [
+    "Backend Development",
+    "Java & Spring Boot",
+    "REST APIs"
+  ],
+  passion: "Building scalable solutions"
 };`;
 
-    let i = 0;
+    let charIndex = 0;
     function typeCode() {
-        if (i < codeText.length) {
-            codeContent.innerHTML += codeText.charAt(i);
-            i++;
-            setTimeout(typeCode, 30);
+        if (charIndex < codeText.length) {
+            codeContent.innerHTML += codeText.charAt(charIndex);
+            charIndex++;
+            const delay = codeText.charAt(charIndex - 1) === '\n' ? 80 : 25;
+            setTimeout(typeCode, delay);
         }
     }
     typeCode();
 
-    // Populate Projects
+    // ===== Populate Projects =====
     const projectsContainer = document.getElementById('projects-container');
     APP_DATA.projects.forEach(project => {
         const card = document.createElement('div');
         card.classList.add('project-card');
-        card.style.cursor = 'pointer';
-        card.onclick = () => window.open(project.link, '_blank');
+
+        const techTags = project.tech
+            .map(t => `<span class="tech-tag">${t}</span>`)
+            .join('');
+
         card.innerHTML = `
-            <img src="${project.image}" alt="${project.title}" class="project-img">
+            <div class="project-img-wrapper">
+                <img src="${project.image}" alt="${project.title}" class="project-img">
+            </div>
             <div class="project-info">
                 <h3>${project.title}</h3>
                 <p>${project.description}</p>
-                <div style="margin-top: 1rem; font-size: 0.9rem; color: #888;">
-                    <strong>Tech:</strong> ${project.tech.join(', ')}
-                </div>
+                <div class="project-tech">${techTags}</div>
+                <a href="${project.link}" target="_blank" class="project-link">
+                    View Project <span class="arrow">→</span>
+                </a>
             </div>
         `;
         projectsContainer.appendChild(card);
     });
 
-    // Populate Experience
+    // ===== Populate Experience =====
     const experienceContainer = document.getElementById('experience-container');
     APP_DATA.experience.forEach(exp => {
         const item = document.createElement('div');
-        item.style.marginBottom = '1.5rem';
-        const certHtml = exp.certificateLink ? `<p style="margin-top: 0.5rem;"><a href="${exp.certificateLink}" target="_blank" style="color: var(--accent-color); font-size: 0.9rem; text-decoration: none;"><i class="fa-solid fa-certificate"></i> View Certificate</a></p>` : '';
+        item.classList.add('experience-item');
         item.innerHTML = `
             <h3>${exp.role}</h3>
-            <p style="color: var(--accent-color);">${exp.company}</p>
-            <p style="font-size: 0.9rem; color: #aaa;">${exp.date}</p>
-            ${certHtml}
+            <p class="company">${exp.company}</p>
+            <p class="date">${exp.date}</p>
         `;
         experienceContainer.appendChild(item);
     });
 
-    // Populate Skills
+    // ===== Populate Skills =====
     const skillsContainer = document.getElementById('skills-container');
-    APP_DATA.skills.forEach(skill => {
+    APP_DATA.skills.forEach((skill, index) => {
         const chip = document.createElement('div');
         chip.classList.add('skill-chip');
         chip.innerHTML = `<i class="${skill.icon}"></i> <span>${skill.name}</span>`;
+        chip.style.animationDelay = `${index * 0.05}s`;
         skillsContainer.appendChild(chip);
     });
 
-    // Populate Contact
+    // ===== Populate Contact =====
     const contactContainer = document.getElementById('contact-container');
     const { email, github, linkedin } = APP_DATA.socialLinks;
     contactContainer.innerHTML = `
-        <p>Email: <a href="${email}" style="color: var(--accent-color);">${email.replace('mailto:', '')}</a></p>
-        <p>
-            <a href="${github}" target="_blank" style="color: #fff; margin-right: 10px;"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="${linkedin}" target="_blank" style="color: #fff;"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        </p>
+        <p>Let's connect! I'm always open to discussing new projects, opportunities, or just having a great conversation.</p>
+        <div class="contact-links">
+            <a href="${email}" class="contact-link">
+                <i class="fa-solid fa-envelope"></i> Email
+            </a>
+            <a href="${github}" target="_blank" class="contact-link">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="${linkedin}" target="_blank" class="contact-link">
+                <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+            </a>
+        </div>
     `;
 
-    // --- Animations & Interactivity ---
-
-    // 1. Scroll Reveal Animation
+    // ===== Scroll Reveal Animation =====
     const sections = document.querySelectorAll('section');
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -106,22 +154,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 entry.target.classList.add('active-reveal');
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.1 });
 
     sections.forEach(section => {
         section.classList.add('reveal');
         revealObserver.observe(section);
     });
 
-    // 2. Active Navbar Link Highlighting
-    const navLinks = document.querySelectorAll('.nav-links a');
+    // ===== Active Navbar Link Highlighting =====
+    const allNavLinks = document.querySelectorAll('.nav-links a');
     const navObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                // Remove active class from all links
-                navLinks.forEach(link => link.classList.remove('active'));
-
-                // Add active class to corresponding link
+                allNavLinks.forEach(link => link.classList.remove('active'));
                 const id = entry.target.getAttribute('id');
                 const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
                 if (activeLink) {
@@ -129,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
-    }, { threshold: 0.5 }); // Trigger when 50% visible
+    }, { threshold: 0.3 });
 
     sections.forEach(section => {
         navObserver.observe(section);

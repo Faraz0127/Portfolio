@@ -4,15 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Faraz Pasha — Software Developer</title>
+    <meta name="description"
+        content="Faraz Pasha — Software developer specializing in scalable backend solutions with Java, Spring Boot, and REST APIs.">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+    <!-- Ambient Background Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursor-glow"></div>
+
     <!-- Loader -->
     <div id="loader">
         <div class="spinner"></div>
@@ -20,8 +28,13 @@
 
     <!-- Navbar -->
     <nav id="navbar">
-        <div class="logo">Portfolio</div>
-        <ul class="nav-links">
+        <div class="logo">FP</div>
+        <div class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
             <li><a href="#hero">Home</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#experience">Experience</a></li>
@@ -34,23 +47,34 @@
     <section id="hero">
         <div class="hero-container">
             <div class="hero-left">
-                <h1>Hi, I'm <span id="hero-name"></span></h1>
-                <h2 id="hero-role"></h2>
-                <p id="hero-intro"></p>
-                <a href="Bharath_Resume (1).pdf" id="resume-btn" class="glass-btn" download>Download Resume</a>
+                <div class="status-badge">
+                    <span class="pulse"></span>
+                    Available for opportunities
+                </div>
+                <h1 id="hero-name">Faraz Pasha</h1>
+                <h2 id="hero-role">Software Developer</h2>
+                <p id="hero-intro">Building scalable backend solutions with Java and Spring Boot.</p>
+                <div class="hero-buttons">
+                    <a href="#" id="resume-btn" class="glass-btn" download>
+                        <i class="fa-solid fa-download"></i> Resume
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <i class="fa-solid fa-envelope"></i> Get in Touch
+                    </a>
+                </div>
             </div>
             <div class="hero-right">
                 <div class="code-editor">
                     <div class="editor-header">
                         <div class="window-controls">
-                            <span class="control red"></span>
-                            <span class="control yellow"></span>
-                            <span class="control green"></span>
+                            <div class="control red"></div>
+                            <div class="control yellow"></div>
+                            <div class="control green"></div>
                         </div>
-                        <div class="file-name">about_me.js</div>
+                        <span class="file-name">developer.js</span>
                     </div>
                     <div class="editor-body">
-                        <pre><code id="code-content"></code><span class="cursor">|</span></pre>
+                        <code id="code-content"></code>
                     </div>
                 </div>
             </div>
@@ -59,39 +83,32 @@
 
     <!-- Projects Section -->
     <section id="projects">
-        <h2>Projects</h2>
-        <div class="projects-grid" id="projects-container">
-            <!-- Projects injected via JS -->
-        </div>
+        <h2>Featured Projects</h2>
+        <div class="projects-grid" id="projects-container"></div>
     </section>
 
     <!-- Experience Section -->
     <section id="experience">
         <h2>Experience</h2>
-        <div class="timeline" id="experience-container">
-            <!-- Experience injected via JS -->
-        </div>
+        <div id="experience-container"></div>
     </section>
 
     <!-- Skills Section -->
     <section id="skills">
-        <h2>Skills</h2>
-        <div class="skills-flex" id="skills-container">
-            <!-- Skills injected via JS -->
-        </div>
+        <h2>Technical Skills</h2>
+        <div class="skills-flex" id="skills-container"></div>
     </section>
 
     <!-- Contact Section -->
     <section id="contact">
-        <h2>Contact Me</h2>
-        <div class="contact-info" id="contact-container">
-            <!-- Contact info injected via JS -->
-        </div>
+        <h2>Get In Touch</h2>
+        <div id="contact-container"></div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2024 <span id="footer-name"></span>. All rights reserved.</p>
+        <p>&copy; 2026 <span id="footer-name">Faraz Pasha</span>. All rights reserved.</p>
+        <p>Designed & Built with <span class="heart">♥</span></p>
     </footer>
 
     <script src="js/constants.js"></script>
